@@ -10,44 +10,47 @@ This document records the commands used to put this project in the GitHub reposi
 # Check whether Git is installed
 git --version
 
-# From an empty or new clone location, verify the remote repository
-
+# Verify the remote repository
 git ls-remote https://github.com/khininingcobo-dev/assignment.git HEAD
 
 # Clone the GitHub repository into a temporary folder
 git clone https://github.com/khininingcobo-dev/assignment.git /tmp/assignment-repo
 
-# Enter the cloned repository
+# Inspect the cloned repository
 cd /tmp/assignment-repo
-
-# Check the branch and repository state
 git status --short --branch
 
-# Copy the cloned repository's .git folder and structure into the practice folder
+# Copy the cloned repository metadata and structure into the practice folder
 cp -a /tmp/assignment-repo/. '/Users/mac/Desktop/PRACTICE 2026/'
 
 # Enter the project folder
 cd '/Users/mac/Desktop/PRACTICE 2026'
 
-# Review all files that Git sees
-git status
+# Confirm the remote points to the assignment repository
+git remote -v
 
-# Add every project file to the commit
+# Configure this repository's commit identity
+git config user.name 'khininingcobo-dev'
+git config user.email 'khininingcobo-dev@users.noreply.github.com'
+
+# Stage every file
 git add -A
 
-# Check what will be committed
+# Review the files staged for the commit
+git diff --cached --stat
 git status
 
 # Create the first commit
+git commit -m 'Initial commit: add Python practice files'
 
-git -c user.name='Khin Iningcobo' -c user.email='<YOUR_GITHUB_EMAIL>' commit -m 'Initial commit: add Python practice files'
-
-# Rename the branch to main if needed
+# Make the current branch main
 git branch -M main
 
-# Push the commit and set the upstream branch
+# Push the commit and set main as the upstream branch
 git push -u origin main
 ```
+
+The first push created commit `19dcf58` on branch `main`.
 
 ## Notes
 
